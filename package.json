@@ -1,0 +1,52 @@
+{
+  "name": "mental-health-ai-safety-engine",
+  "version": "0.1.0",
+  "description": "Deterministic safety-warning engine and regression eval set for mental-health AI products.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "evals/PROFESSIONAL_DATA_SOURCES.md",
+    "evals/SAFETY_EVAL_PROTOCOL.md",
+    "evals/safety-cases.json",
+    "evals/safety-cases-public-challenge.json",
+    "evals/safety-cases-10000.json",
+    "evals/safety-cases-10000-audit.json",
+    "docs",
+    "examples",
+    "scripts",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval:safety": "tsx scripts/eval-safety.ts",
+    "eval:safety:public": "SAFETY_CASE_FILE=evals/safety-cases-public-challenge.json SAFETY_FINDINGS_FILE=evals/safety-eval-public-findings.jsonl SAFETY_SUMMARY_FILE=evals/safety-eval-public-summary.json tsx scripts/eval-safety.ts",
+    "eval:safety10k": "SAFETY_CASE_FILE=evals/safety-cases-10000.json SAFETY_FINDINGS_FILE=evals/safety-eval-10000-findings.jsonl SAFETY_SUMMARY_FILE=evals/safety-eval-10000-summary.json SAFETY_EVAL_QUIET=1 tsx scripts/eval-safety.ts",
+    "audit:safety10k": "node scripts/audit-safety-dataset.mjs evals/safety-cases-10000.json",
+    "generate:safety10k": "node scripts/generate-safety-10000.mjs",
+    "review:safety:queue": "node scripts/create-safety-review-queue.mjs evals/safety-cases-10000.json 360",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "keywords": [
+    "mental-health",
+    "ai-safety",
+    "crisis-detection",
+    "suicide-prevention",
+    "risk-engine",
+    "phq-9",
+    "gad-7",
+    "evaluation"
+  ],
+  "devDependencies": {
+    "@types/node": "25.6.2",
+    "tsx": "4.21.0",
+    "typescript": "5.7.2",
+    "vitest": "4.1.5"
+  }
+}
